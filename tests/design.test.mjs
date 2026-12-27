@@ -88,3 +88,20 @@ test('muestra un trabajo propio dentro de la franja, con alt y enlace al repo', 
   assert.match(work, /<figcaption><a href="https:\/\/github\.com\/agarciab28\/kindle-sudoku">/);
   assert.ok(existsSync(new URL('../src/assets/img/kindle-sudoku.png', import.meta.url)));
 });
+
+test('frases en lugar de datos separados por puntos medios', () => {
+  assert.doesNotMatch(html, /·|&middot;|&#183;/);
+  for (const t of [
+    "I'm Alejandro García, a frontend developer in Monterrey, Mexico.",
+    'I think in components, design tokens and responsive design.',
+    'I look at initial load, rendering and web semantics.',
+    'I practice with services, networking and backups.',
+    'I use it for integrations, CI/CD and AI tools.',
+    'Alejandro García is based in Monterrey, Mexico.',
+  ]) assert.ok(html.includes(t), t);
+  for (const sel of ['identity', 'concepts']) {
+    const rule = css.match(new RegExp(`\\.${sel}\\{[^}]*\\}`))?.[0] ?? '';
+    assert.match(rule, /font-size:16px/);
+    assert.doesNotMatch(rule, /text-transform|letter-spacing/);
+  }
+});

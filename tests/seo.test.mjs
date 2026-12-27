@@ -3,10 +3,9 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
-const TITLE = 'Alejandro García | Frontend Developer · Vue & TypeScript'
+const TITLE = 'Alejandro García, frontend developer with Vue and TypeScript'
 const DESC =
   'Frontend developer based in Monterrey, Mexico. Building web interfaces with Vue and TypeScript, with a focus on performance and maintainability.'
-const escapeAmp = (s) => s.replace(/&/g, '&amp;')
 const count = (s, re) => (s.match(re) || []).length
 
 const html = read('../index.html')
@@ -16,7 +15,7 @@ const built = existsSync(new URL('../dist/index.html', import.meta.url)) ? read(
 function checkHead(doc) {
   const titles = doc.match(/<title>([^<]*)<\/title>/g) || []
   assert.equal(titles.length, 1)
-  assert.ok(titles[0] === `<title>${TITLE}</title>` || titles[0] === `<title>${escapeAmp(TITLE)}</title>`)
+  assert.equal(titles[0], `<title>${TITLE}</title>`)
   assert.equal(count(doc, /<meta name="description"/g), 1)
   assert.ok(doc.includes(`<meta name="description" content="${DESC}">`))
   assert.equal(count(doc, /<link rel="canonical"/g), 1)
