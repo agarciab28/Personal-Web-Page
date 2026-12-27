@@ -62,3 +62,35 @@ test('build artifacts include robots, sitemap and 404', { skip: !built }, () => 
     assert.equal(read(`../dist/${f}`), read(`../public/${f}`), `${f} must match the source`)
   }
 })
+
+const OG_IMAGE = 'https://alexgar.tech/img/og-image.png'
+function checkShare(doc) {
+  const meta = (k) => {
+    const found = [...doc.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)">/g)].filter((m) => m[1] === k)
+    assert.equal(found.length, 1, k)
+    return found[0][2]
+  }
+  const want = {
+    'og:type': 'website', 'og:site_name': 'Alejandro García', 'og:locale': 'en_US', 'og:title': TITLE, 'og:description': DESC,
+    'og:url': 'https://alexgar.tech/', 'og:image': OG_IMAGE, 'og:image:width': '1200', 'og:image:height': '630', 'og:image:type': 'image/png',
+    'twitter:card': 'summary_large_image', 'twitter:title': TITLE, 'twitter:description': DESC, 'twitter:image': OG_IMAGE,
+  }
+  for (const [k, v] of Object.entries(want)) assert.equal(meta(k), v, k)
+  assert.ok(meta('og:image:alt').length > 20)
+  assert.equal(meta('twitter:image:alt'), meta('og:image:alt'))
+}
+
+test('source head has the share preview tags', () => checkShare(html))
+
+test('built head has the share preview tags', { skip: !built }, () => checkShare(built))
+
+test('share image is a 1200x630 PNG under 300 kB', () => {
+  const png = readFileSync(new URL('../public/img/og-image.png', import.meta.url))
+  assert.equal(png.toString('latin1', 1, 4), 'PNG')
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
+  assert.ok(png.length < 300_000, `${png.length} bytes`)
+})
+
+test('build artifacts include the share image', { skip: !built }, () => {
+  assert.ok(existsSync(new URL('../dist/img/og-image.png', import.meta.url)))
+})
