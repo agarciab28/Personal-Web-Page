@@ -38,7 +38,7 @@ test('todos los archivos referenciados existen', () => {
 test('manifest usa rutas /img/favicon/ y no declara fondo', () => {
   assert.equal(manifest.name, 'Alejandro García');
   assert.equal(manifest.short_name, 'ag.');
-  assert.equal(manifest.theme_color, '#100c17');
+  assert.equal(manifest.theme_color, '#121110');
   assert.ok(!('background_color' in manifest));
   assert.deepEqual(manifest.icons.map((i) => i.sizes), ['192x192', '512x512']);
   for (const icon of manifest.icons) {
@@ -50,6 +50,6 @@ test('manifest usa rutas /img/favicon/ y no declara fondo', () => {
 test('el SVG no tiene fondo, texto ni fuentes externas', () => {
   assert.ok((svg.match(/<path\b/g) ?? []).length >= 3);
   assert.doesNotMatch(svg, /<(rect|text|image|circle|style)\b|font-family|url\(/i);
-  assert.match(svg, /fill="#f3edf9"/);
-  assert.match(svg, /fill="#bd94f8"/);
+  assert.match(svg, /fill="#f4f2ec"/);
+  assert.match(svg, /fill="#f7df1e"/);
 });

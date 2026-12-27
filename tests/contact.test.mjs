@@ -53,7 +53,7 @@ test('contact copy is exact', () => {
     'LinkedIn', 'Professional connections', 'Alejandro García',
     'GitHub', 'Profile &amp; code', '@agarciab28',
     'Also on', 'Let’s talk tech', 'Instagram', 'A more personal side',
-    'Alejandro García · Monterrey, Mexico', '<span>agarciab28</span>',
+    'Alejandro García is based in Monterrey, Mexico.', '<span>agarciab28</span>',
   ]) assert.ok(section.includes(t), 'missing: ' + t)
   assert.ok(!/→|←|↗|&rarr;|arrow/i.test(section))
 })
