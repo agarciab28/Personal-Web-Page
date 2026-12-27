@@ -105,3 +105,10 @@ test('frases en lugar de datos separados por puntos medios', () => {
     assert.doesNotMatch(rule, /text-transform|letter-spacing/);
   }
 });
+
+test('paleta: sin violetas antiguos', () => {
+  const old = /#(?:100c17|bd94f8|9862e2|573575|3f2d52|7a55a3|0d0716|b58ae7|d6bcfb|1a1225|1a1424)\b|--purple/i;
+  for (const p of ['../src/assets/css/main.css', '../index.html', '../public/img/favicon/favicon.svg', '../public/img/favicon/site.webmanifest'])
+    assert.doesNotMatch(read(p), old, p);
+  assert.match(css, /--accent:#f7df1e;--band:#f7df1e;--plane:#f7df1e/);
+});
