@@ -65,10 +65,13 @@ test('build artifacts include robots, sitemap and 404', { skip: !built }, () => 
 
 const OG_IMAGE = 'https://alexgar.tech/img/og-image.png'
 function checkShare(doc) {
+  const head = doc.match(/<head>([\s\S]*?)<\/head>/)?.[1] ?? ''
   const meta = (k) => {
-    const found = [...doc.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)">/g)].filter((m) => m[1] === k)
+    const attr = k.startsWith('og:') ? 'property' : 'name'
+    const found = [...head.matchAll(/<meta (property|name)="([^"]+)" content="([^"]*)">/g)].filter((m) => m[2] === k)
     assert.equal(found.length, 1, k)
-    return found[0][2]
+    assert.equal(found[0][1], attr, `${k} must use ${attr}`)
+    return found[0][3]
   }
   const want = {
     'og:type': 'website', 'og:site_name': 'Alejandro García', 'og:locale': 'en_US', 'og:title': TITLE, 'og:description': DESC,

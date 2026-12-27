@@ -112,3 +112,40 @@ test('paleta: sin violetas antiguos', () => {
     assert.doesNotMatch(read(p), old, p);
   assert.match(css, /--accent:#f7df1e;--band:#f7df1e;--plane:#f7df1e/);
 });
+
+// Declaraciones de un selector exacto: las reglas base, o las de los bloques @media con esa condición.
+const blocks = [...css.matchAll(/@media\s*\(([^)]*)\)\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)];
+const base = blocks.reduce((s, m) => s.replace(m[0], ''), css);
+const decls = (selector, media) => {
+  const source = media ? blocks.filter((m) => m[1] === media).map((m) => m[2]).join('\n') : base;
+  return [...source.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim() === selector)
+    .map((m) => m[2]).join(';');
+};
+const value = (selector, prop, media) =>
+  decls(selector, media).split(';').filter((d) => d.startsWith(`${prop}:`)).at(-1)?.slice(prop.length + 1);
+
+test('espaciado de los títulos: base y desde 1000px', () => {
+  for (const sel of ['h1', '.bridge h2', '.contact-hub .heading']) {
+    assert.equal(value(sel, 'letter-spacing'), '-.01em', sel);
+    assert.equal(value(sel, 'letter-spacing', 'min-width:1000px'), '-.02em', `${sel} desde 1000px`);
+  }
+  assert.equal(value('.tech-head h2', 'letter-spacing'), '-.01em');
+  for (const sel of ['.panel h3', '.names', '.contact-hub .net__name']) {
+    assert.ok(decls(sel), sel);
+    assert.equal(value(sel, 'letter-spacing'), undefined, sel);
+  }
+});
+
+test('etiquetas a 14px y texto apagado sin opacidad añadida', () => {
+  for (const sel of ['.find-me__label', '.contact-hub .email__label', '.contact-hub .directory__head', '.contact-hub .also'])
+    assert.equal(value(sel, 'font-size'), '.875rem', sel);
+  assert.match(value('.tab', 'font-size'), /^clamp\(\.875rem,/);
+  assert.ok(decls('.contact-hub .net__handle'));
+  assert.equal(value('.contact-hub .net__handle', 'opacity'), undefined);
+  assert.equal(value('.contact-hub .signature span:last-child', 'opacity'), undefined);
+});
+
+test('el enlace del trabajo tiene foco oscuro sobre la franja', () => {
+  assert.match(value('.work a:focus-visible', 'outline'), /var\(--dark\)/);
+});
