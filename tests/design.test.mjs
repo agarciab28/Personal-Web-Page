@@ -80,3 +80,11 @@ test('los recursos referenciados existen', () => {
   assert.ok(existsSync(new URL('../src/assets/img/portrait.png', import.meta.url)), 'portrait.png');
   assert.ok(existsSync(new URL('../public/img/favicon/favicon.ico', import.meta.url)) || existsSync(new URL('../img/favicon/favicon.ico', import.meta.url)));
 });
+
+test('muestra un trabajo propio dentro de la franja, con alt y enlace al repo', () => {
+  const bridge = html.match(/<section class="bridge"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const work = bridge.match(/<\/h2>\s*(<figure class="work"[\s\S]*?<\/figure>)\s*<p\b/)?.[1] ?? '';
+  assert.match(work, /<img src="\/src\/assets\/img\/kindle-sudoku\.png"[^>]*\balt="[^"]{20,}"/);
+  assert.match(work, /<figcaption><a href="https:\/\/github\.com\/agarciab28\/kindle-sudoku">/);
+  assert.ok(existsSync(new URL('../src/assets/img/kindle-sudoku.png', import.meta.url)));
+});

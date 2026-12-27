@@ -74,7 +74,17 @@ h1 .ln>span{display:block}
 .bridge h2{margin:0;font-family:Display,sans-serif;font-weight:400;font-size:clamp(32px,5.6vw,82px);line-height:1.04;letter-spacing:-.045em}
 .bridge h2 span{display:block}
 .bridge p{margin:clamp(28px,4vw,48px) 0 0;max-width:50ch;font-size:17px;line-height:1.75}
-@media (min-width:900px){.bridge p{margin-left:auto;margin-right:0}}
+.work{margin:clamp(28px,4vw,48px) 0 0;max-width:320px}
+.work img{display:block;width:100%;height:auto}
+.work figcaption{margin-top:14px;font-size:15px;line-height:1.6}
+.work a{padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+.work a:hover{text-decoration-thickness:2px}
+.work a:focus-visible{outline-color:var(--dark)}
+@media (min-width:900px){
+  .bridge .wrap{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:clamp(24px,3vw,48px);align-items:start}
+  .bridge h2{grid-column:1/-1}
+  .bridge p{margin-left:auto;margin-right:0}
+}
 
 /* tech */
 .tech{padding:clamp(56px,8vw,104px) 0}
