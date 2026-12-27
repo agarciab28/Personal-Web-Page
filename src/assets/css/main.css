@@ -1,6 +1,6 @@
 @font-face{font-family:Display;src:url('../fonts/Poppins/Poppins-Regular.ttf') format('truetype');font-display:swap}
 @font-face{font-family:Body;src:url('../fonts/OpenSans/OpenSans-Regular.ttf') format('truetype');font-display:swap}
-:root{--bg:#121110;--ink:#f3edf9;--muted:#c0b1d1;--accent:#f7df1e;--band:#f7df1e;--plane:#f7df1e;--line:#38352d;--mark:#8a7d35;--dark:#121110;--ease:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,5vw,60px)}
+:root{--bg:#121110;--ink:#f3edf9;--muted:#d6cbe2;--accent:#f7df1e;--band:#f7df1e;--plane:#f7df1e;--line:#38352d;--mark:#8a7d35;--dark:#121110;--ease:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,5vw,60px)}
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
@@ -43,7 +43,7 @@ h1 .ln>span{display:block}
 .secondary{min-height:44px;display:inline-flex;align-items:center;font-size:14px;border-bottom:1px solid var(--mark)}
 .secondary:hover{text-decoration:none;border-color:var(--accent)}
 .find-me{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:18px;padding-top:6px;border-top:1px solid var(--line);max-width:420px}
-.find-me__label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.find-me__label{font-size:.875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .find-me__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 22px}
 .find-me__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--ink)}
 .find-me__link svg{width:16px;height:16px;flex:none}
@@ -94,7 +94,7 @@ h1 .ln>span{display:block}
 .tech-head h2{margin:0;font-family:Display,sans-serif;font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.08;letter-spacing:-.01em}
 .tech-head p{margin:0;max-width:32ch;font-size:15px;color:var(--muted)}
 .tablist{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tab{border:0;background:none;color:var(--muted);min-height:64px;padding:10px 8px;text-align:left;font-family:Display,sans-serif;font-size:clamp(12px,1.35vw,15px);letter-spacing:.06em;text-transform:uppercase;transition:color .25s}
+.tab{border:0;background:none;color:var(--muted);min-height:64px;padding:10px 0 10px 8px;text-align:left;font-family:Display,sans-serif;font-size:clamp(.875rem,1.35vw,15px);letter-spacing:.06em;text-transform:uppercase;transition:color .25s}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{color:var(--accent)}
 .tab:focus-visible{outline-offset:-3px}
@@ -136,7 +136,7 @@ html:not(.js) .tablist{display:none}
 .contact-hub .btn-primary svg{width:20px;height:20px;flex:none}
 .contact-hub .btn-primary:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-2px)}
 .contact-hub .email{display:flex;align-items:center;flex-wrap:wrap;gap:6px 4px;min-width:0}
-.contact-hub .email__label{display:block;width:100%;font-size:.75rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.contact-hub .email__label{display:block;width:100%;font-size:.875rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .contact-hub .email__address{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(1rem,1.3vw,1.125rem);color:var(--ink);border-bottom:1px solid var(--line-strong);padding:10px 0 4px;overflow-wrap:anywhere;transition:border-color .2s var(--ease),color .2s var(--ease)}
 .contact-hub .email__address:hover{color:var(--accent);border-color:var(--accent)}
 .contact-hub .btn-copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;margin-left:8px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:inherit;font-size:.875rem;cursor:pointer;transition:border-color .2s var(--ease),color .2s var(--ease),background-color .2s var(--ease)}
@@ -146,7 +146,7 @@ html:not(.js) .tablist{display:none}
 .contact-hub .status{min-height:1.5em;margin:14px 0 0;font-size:.875rem;color:var(--accent)}
 /* nav inherits display:flex from the global nav rule; the directory is a block list container */
 .contact-hub .directory{display:block;flex-wrap:nowrap;align-items:stretch;gap:0;font-size:inherit;margin-top:clamp(0px,6.5vw,96px);min-width:0}
-.contact-hub .directory__head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line-strong);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.contact-hub .directory__head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line-strong);font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .contact-hub .directory__head h3{margin:0;font:inherit;color:var(--ink)}
 .contact-hub .net-list,.contact-hub .net-mini{list-style:none;margin:0;padding:0}
 .contact-hub .net{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 20px;min-height:44px;padding:26px 20px 26px 4px;color:var(--ink);border-bottom:1px solid var(--line);transition:background-color .25s var(--ease),padding .3s var(--ease)}
@@ -156,12 +156,12 @@ html:not(.js) .tablist{display:none}
 .contact-hub .net__body{min-width:0;display:grid;gap:2px}
 .contact-hub .net__name{font-size:clamp(1.75rem,2.6vw,2.375rem);line-height:1.05;transition:color .25s var(--ease)}
 .contact-hub .net__desc{font-size:.9375rem;color:var(--muted)}
-.contact-hub .net__handle{grid-column:2;font-size:.8125rem;letter-spacing:.02em;color:var(--muted);opacity:.85;overflow-wrap:anywhere}
+.contact-hub .net__handle{grid-column:2;font-size:.8125rem;letter-spacing:.02em;color:var(--muted);overflow-wrap:anywhere}
 .contact-hub .net:hover,.contact-hub .net:focus-visible{background:var(--raise);padding-left:20px}
 .contact-hub .net:hover::before,.contact-hub .net:focus-visible::before{transform:scaleY(1)}
 .contact-hub .net:hover .net__mark,.contact-hub .net:focus-visible .net__mark{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .contact-hub .net:hover .net__name,.contact-hub .net:focus-visible .net__name{color:var(--accent)}
-.contact-hub .also{margin:28px 0 10px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.contact-hub .also{margin:28px 0 10px;font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .contact-hub .net-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .contact-hub .mini{display:flex;align-items:center;gap:14px;min-height:76px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:18px;color:var(--ink);transition:border-color .25s var(--ease),background-color .25s var(--ease)}
 .contact-hub .mini__mark{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--raise);color:var(--ink);transition:background-color .25s var(--ease),color .25s var(--ease)}
@@ -172,7 +172,6 @@ html:not(.js) .tablist{display:none}
 .contact-hub .mini:hover,.contact-hub .mini:focus-visible{border-color:var(--accent);background:var(--raise)}
 .contact-hub .mini:hover .mini__mark,.contact-hub .mini:focus-visible .mini__mark{background:var(--accent);color:var(--bg)}
 .contact-hub .signature{margin-top:clamp(48px,5vw,64px);padding:20px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.8125rem;color:var(--muted)}
-.contact-hub .signature span:last-child{opacity:.8}
 .contact-hub a:focus-visible,.contact-hub button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .contact-hub .btn-primary:focus-visible{outline-color:var(--ink)}
 .contact-hub .net:focus-visible{outline-offset:-2px}
