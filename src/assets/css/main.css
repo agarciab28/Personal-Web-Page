@@ -35,7 +35,6 @@ header nav a.nav-cta:hover{background:var(--accent);color:var(--dark);text-decor
 h1{margin:0;font-family:Display,sans-serif;font-weight:400;font-size:clamp(38px,12.4vw,100px);line-height:.98;letter-spacing:-.05em}
 h1 .ln{display:block;overflow:hidden;padding:0 .06em .13em;margin:0 -.06em -.13em}
 h1 .ln>span{display:block}
-h1 em{color:var(--accent);font-style:italic;padding-right:.05em}
 .intro{margin:clamp(24px,3vw,40px) 0 0;font-size:17px;max-width:42ch;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 30px;margin-top:28px}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;background:var(--accent);color:var(--dark);border:1px solid var(--accent);border-radius:2px;font-size:15px;font-weight:600;transition:background .25s,transform .35s var(--ease)}

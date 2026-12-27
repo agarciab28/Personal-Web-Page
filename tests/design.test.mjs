@@ -13,6 +13,13 @@ test('conserva el titular aprobado del diseño editorial', () => {
   assert.equal(text, 'Clear interfaces. Thoughtful code.');
 });
 
+test('una sola palabra destacada, fuera del h1', () => {
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '';
+  assert.doesNotMatch(h1, /<em\b/);
+  assert.equal((html.match(/<em\b/g) ?? []).length, 1);
+  assert.doesNotMatch(css, /h1 em\b/);
+});
+
 test('no existe interfaz de pausa ni código muerto asociado', () => {
   assert.doesNotMatch(html, /Pausar animaci|Reanudar animaci|id="motion"|aria-pressed/i);
   assert.doesNotMatch(css, /\.motion\b|\.paused\b/);

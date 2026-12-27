@@ -28,7 +28,7 @@ test('source head has exact title, description and single canonical', () => chec
 test('built head has exact title, description and single canonical', { skip: !built }, () => checkHead(built))
 
 test('visible H1 and analytics are preserved', () => {
-  assert.match(html, /<h1 id="hero-title"><span class="ln"><span>Clear<\/span><\/span> <span class="ln"><span>interfaces\.<\/span><\/span> <span class="ln"><span>Thoughtful<\/span><\/span> <span class="ln"><span><em>code\.<\/em><\/span><\/span><\/h1>/)
+  assert.match(html, /<h1 id="hero-title"><span class="ln"><span>Clear<\/span><\/span> <span class="ln"><span>interfaces\.<\/span><\/span> <span class="ln"><span>Thoughtful<\/span><\/span> <span class="ln"><span>code\.<\/span><\/span><\/h1>/)
   assert.match(html, /analytics\.alexgar\.tech\/script\.js/)
   assert.match(html, /favicon\.ico/)
 })
